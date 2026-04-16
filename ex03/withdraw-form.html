@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rút tiền Ví Điện Tử</title>
+    <style>
+        .error-message { color: red; font-size: 0.9em; margin-top: 5px; }
+        .form-group { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<h2>Rút tiền về ngân hàng liên kết</h2>
+
+<form th:action="@{/transaction/withdraw}" th:object="${withdrawRequest}" method="post">
+
+    <div class="form-group">
+        <label>Số tiền muốn rút (VNĐ):</label><br/>
+        <input type="number" th:field="*{withdrawAmount}" placeholder="Ví dụ: 100000" />
+
+        <p class="error-message"
+           th:if="${#fields.hasErrors('withdrawAmount')}"
+           th:errors="*{withdrawAmount}">
+            Lỗi định dạng số tiền
+        </p>
+    </div>
+
+    <div class="form-group">
+        <label>Mã tài khoản ngân hàng:</label><br/>
+        <input type="text" th:field="*{bankAccountId}" />
+    </div>
+
+    <button type="submit">Xác nhận rút tiền</button>
+</form>
+
+</body>
+</html>
